@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: #cc9c54;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* -------- Background -------- */
+.background {
+  position: fixed;
+  inset: 0;
+  background: #38250b;
+}
+
+/* -------- Envelope -------- */
+.envelope-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+  width: 40vw;
+  max-width: 220px;
+  height: 25vw;
+  max-height: 140px;
+}
+
+.body {
+  width: 100%;
+  height: 100%;
+  background: #e6d3b1;
+  border-radius: 4px;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #dcc3a1;
+  clip-path: polygon(0 0, 50% 50%, 100% 0);
+  transform-origin: top;
+  transition: transform 1s ease;
+}
+
+/* ------- مهر موم CSS ------- */
+.seal {
+  position: absolute;
+  width: 18%;
+  max-width: 40px;
+  aspect-ratio: 1 / 1;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff6961, #9c3d3d);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.hint {
+  margin-top: 1.5vh;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+/* -------- Letter -------- */
+.letter-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.letter {
+  background: #fffaf2;
+  width: 70vw;
+  max-width: 500px;
+  padding: 10vw;
+  max-padding: 60px;
+  box-shadow: 0 4vw 12vw rgba(0,0,0,0.15);
+  border-radius: 4vw;
+  border: 1px solid #e0d6c8;
+  animation: rise 1.2s ease forwards;
+}
+
+/* -------- Dropcap S کلاسیک -------- */
+.dropcap {
+  font-family: 'Playfair Display', serif;
+  font-size: 8vw;
+  float: left;
+  line-height: 0.8;
+  margin-right: 2vw;
+  color: #8b5e3c;
+}
+
+@media (min-width: 1024px) {
+  .dropcap {
+    font-size: 90px;
+    margin-right: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dropcap {
+    font-size: 60px;
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .dropcap {
+    font-size: 45px;
+    margin-right: 6px;
+  }
+}
+
+.signature {
+  margin-top: 4vh;
+  text-align: right;
+  font-style: italic;
+}
+
+/* -------- Animations -------- */
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.show-letter {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(4vh);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* -------- Confetti Responsive -------- */
+.confetti {
+  position: absolute;
+  width: 1.5vw;
+  height: 1.5vw;
+  background-color: #f6c90e;
+  top: -2vw;
+  opacity: 0.8;
+  border-radius: 50%;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* -------- Envelope & Letter Adjustments Mobile -------- */
+@media (max-width: 767px) {
+  .envelope {
+    width: 60vw;
+    height: 35vw;
+  }
+
+  .letter {
+    width: 80vw;
+    padding: 12vw;
+  }
+}
